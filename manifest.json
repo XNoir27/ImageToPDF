@@ -1,0 +1,18 @@
+{
+  "name": "Photo to PDF",
+  "short_name": "PhotoToPDF",
+  "description": "Client-side Photo to PDF converter with zero uploads.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
