@@ -37,6 +37,10 @@
     .card-name { font-size: 11px; color: #9aa5b1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-actions { display: flex; gap: 4px; }
     .card-actions button { padding: 4px 0; font-size: 12px; flex: 1; }
+    .privacy {
+      margin-top: 28px; padding-top: 14px; border-top: 1px solid #222733;
+      font-size: 12px; color: #7f8a99; line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -65,6 +69,10 @@
 
   <div class="status" id="status"></div>
   <div class="grid" id="previewGrid"></div>
+
+  <p class="privacy">
+    100% client-side: photos are processed locally in your browser memory, never uploaded to any server, and cleared when you close or refresh the page.
+  </p>
 
   <script>
     const { jsPDF } = window.jspdf;
@@ -131,17 +139,38 @@
       images.forEach((img, i) => {
         const card = document.createElement('div');
         card.className = 'card';
-        card.innerHTML = `
-          <img src="${img.dataUrl}" alt="${img.name}" />
-          <div class="card-name" title="${img.name}">${i + 1}. ${img.name}</div>
-          <div class="card-actions">
-            <button onclick="move(${i}, -1)" ${i === 0 ? 'disabled' : ''}>&larr;</button>
-            <button onclick="removeImg(${i})">&times;</button>
-            <button onclick="move(${i}, 1)" ${i === images.length - 1 ? 'disabled' : ''}>&rarr;</button>
-          </div>
-        `;
+
+        const thumb = document.createElement('img');
+        thumb.src = img.dataUrl;
+        thumb.alt = img.name;
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'card-name';
+        nameEl.title = img.name;
+        nameEl.textContent = `${i + 1}. ${img.name}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const leftBtn = document.createElement('button');
+        leftBtn.textContent = '←';
+        leftBtn.disabled = i === 0;
+        leftBtn.addEventListener('click', () => move(i, -1));
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => removeImg(i));
+
+        const rightBtn = document.createElement('button');
+        rightBtn.textContent = '→';
+        rightBtn.disabled = i === images.length - 1;
+        rightBtn.addEventListener('click', () => move(i, 1));
+
+        actions.append(leftBtn, delBtn, rightBtn);
+        card.append(thumb, nameEl, actions);
         previewGrid.appendChild(card);
       });
+
       const empty = images.length === 0;
       convertBtn.disabled = empty;
       clearBtn.disabled = empty;
